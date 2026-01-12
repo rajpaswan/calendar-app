@@ -2,6 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  /* Custom CSS classes */
+  .bg-sky-200 {
+    background-color: #bae6fd;
+  }
+
+  .bg-green-100 {
+    background-color: #dcfce7;
+  }
+
+  .bg-red-100 {
+    background-color: #fee2e2;
+  }
+
+  .border-sky-400 {
+    border-color: #0ea5e9;
+  }
+
+  .text-green-800 {
+    color: #166534;
+  }
+
+  .text-red-800 {
+    color: #991b1b;
+  }
+
+  .font-bold {
+    font-weight: 700;
+  }
+
+  .gap-months {
+    gap: 2rem;
+  }
+
+  .px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .py-6 {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -19,18 +64,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-/* Custom CSS classes */
-.bg-sky-200 {
-  background-color: #bae6fd;
-}
-
-.bg-green-100 {
-  background-color: #dcfce7;
-}
-
-.border-sky-400 {
-  border-color: #0ea5e9;
+.text-green-800 {
+  color: #166534;
 }
 
 .gap-months {

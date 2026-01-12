@@ -21,9 +21,10 @@ export default function Home() {
   const indianNow = getIndianDate()
   const [currentDate, setCurrentDate] = useState(new Date(2026, 0, 12))
   const [publicHolidays, setPublicHolidays] = useState<{ [key: string]: string }>({})
+  const [workHolidays, setWorkHolidays] = useState<{ [key: string]: string }>({})
   const [loading, setLoading] = useState(true)
 
-  // Fetch holidays from API
+  // Fetch holidays from API and work holidays from JSON
   useEffect(() => {
     const fetchHolidays = async () => {
       try {
@@ -40,7 +41,20 @@ export default function Home() {
       }
     }
 
+    const fetchWorkHolidays = async () => {
+      try {
+        const response = await fetch('/work-holidays.json')
+        if (response.ok) {
+          const data = await response.json()
+          setWorkHolidays(data)
+        }
+      } catch (error) {
+        console.error('Error fetching work holidays:', error)
+      }
+    }
+
     fetchHolidays()
+    fetchWorkHolidays()
   }, [currentDate])
 
   const getDaysInMonth = (date: Date) => {
@@ -55,6 +69,12 @@ export default function Home() {
     if (day === null) return null
     const dateStr = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
     return publicHolidays[dateStr] || null
+  }
+
+  const isWorkHoliday = (day: number | null, monthDate: Date): string | null => {
+    if (day === null) return null
+    const dateStr = `${monthDate.getFullYear()}-${String(monthDate.getMonth() + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    return workHolidays[dateStr] || null
   }
 
   const monthNames = [
@@ -101,6 +121,7 @@ export default function Home() {
         <div className="grid grid-cols-7 gap-1">
           {days.map((day, index) => {
             const holiday = isPublicHoliday(day, monthDate)
+            const workHoliday = isWorkHoliday(day, monthDate)
             const isToday = day === indianNow.day && 
                           monthDate.getMonth() === indianNow.month && 
                           monthDate.getFullYear() === indianNow.year
@@ -108,24 +129,31 @@ export default function Home() {
               <div key={index} className="relative">
                 <div
                   className={`
-                    aspect-square flex flex-col items-center justify-center rounded text-xs font-semibold overflow-hidden
+                    aspect-square flex flex-col items-center justify-center rounded text-xs font-semibold overflow-hidden border border-black
                     ${
                       day === null
-                        ? 'bg-gray-50 border border-gray-300'
+                        ? 'bg-gray-50'
                         : isToday
-                        ? 'bg-sky-200 text-gray-800 border-2 border-sky-200'
+                        ? 'bg-sky-200 text-gray-800'
+                        : workHoliday
+                        ? 'bg-red-100 text-gray-800'
                         : holiday
-                        ? 'bg-green-100 text-gray-800 border-2 border-green-500'
-                        : 'bg-gray-100 text-gray-800 hover:bg-gray-200 border border-gray-300'
+                        ? 'bg-green-100 text-gray-800'
+                        : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
                     }
                     transition cursor-pointer p-1
                   `}
-                  title={holiday || ''}
+                  title={holiday || workHoliday || ''}
                 >
                   <div>{day}</div>
                   {holiday && (
-                    <div className="text-[0.6rem] text-green-600 font-semibold leading-tight break-words text-center w-full overflow-hidden">
+                    <div className="text-[0.6rem] text-green-800 font-bold leading-tight break-words text-center w-full overflow-hidden">
                       {holiday}
+                    </div>
+                  )}
+                  {workHoliday && (
+                    <div className="text-[0.6rem] text-red-800 font-bold leading-tight break-words text-center w-full overflow-hidden">
+                      {workHoliday}
                     </div>
                   )}
                 </div>
