@@ -118,45 +118,64 @@ export default function Home() {
         </div>
 
         {/* Calendar days */}
-        <div className="grid grid-cols-7 gap-1">
-          {days.map((day, index) => {
-            const holiday = isPublicHoliday(day, monthDate)
-            const workHoliday = isWorkHoliday(day, monthDate)
-            const isToday = day === indianNow.day && 
-                          monthDate.getMonth() === indianNow.month && 
-                          monthDate.getFullYear() === indianNow.year
+        <div className="space-y-1">
+          {Array.from({ length: Math.ceil(days.length / 7) }).map((_, weekIndex) => {
+            const weekDays = days.slice(weekIndex * 7, (weekIndex + 1) * 7)
+            const workHolidayCount = weekDays.filter(day => {
+              if (day === null) return false
+              return isWorkHoliday(day, monthDate) !== null
+            }).length
+            const hasWorkHoliday = workHolidayCount > 0
+
             return (
-              <div key={index} className="relative">
-                <div
-                  className={`
-                    aspect-square flex flex-col items-center justify-center rounded text-xs font-semibold overflow-hidden border border-black
-                    ${
-                      day === null
-                        ? 'bg-gray-50'
-                        : isToday
-                        ? 'bg-sky-200 text-gray-800'
-                        : workHoliday
-                        ? 'bg-red-100 text-gray-800'
-                        : holiday
-                        ? 'bg-green-100 text-gray-800'
-                        : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
-                    }
-                    transition cursor-pointer p-1
-                  `}
-                  title={holiday || workHoliday || ''}
-                >
-                  <div>{day}</div>
-                  {holiday && (
-                    <div className="text-[0.6rem] text-green-800 font-bold leading-tight break-words text-center w-full overflow-hidden">
-                      {holiday}
+              <div key={weekIndex} className={`grid grid-cols-7 gap-1 p-1 ${
+                workHolidayCount === 1 
+                  ? 'border-2 border-dashed border-red-500' 
+                  : workHolidayCount > 1 
+                  ? 'border-2 border-solid border-red-500' 
+                  : 'border-2 border-transparent'
+              }`}>
+                {weekDays.map((day, dayIndex) => {
+                  const holiday = isPublicHoliday(day, monthDate)
+                  const workHoliday = isWorkHoliday(day, monthDate)
+                  const isToday = day === indianNow.day && 
+                                monthDate.getMonth() === indianNow.month && 
+                                monthDate.getFullYear() === indianNow.year
+                  return (
+                    <div key={dayIndex} className="relative">
+                      <div
+                        className={`
+                          aspect-square flex flex-col items-center justify-center rounded text-xs font-semibold overflow-hidden border border-black
+                          ${
+                            day === null
+                              ? 'bg-gray-50'
+                              : isToday
+                              ? 'bg-sky-200 text-gray-800'
+                              : workHoliday
+                              ? 'bg-red-100 text-gray-800'
+                              : holiday
+                              ? 'bg-green-100 text-gray-800'
+                              : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
+                          }
+                          transition cursor-pointer p-1
+                        `}
+                        title={holiday || workHoliday || ''}
+                      >
+                        <div>{day}</div>
+                        {holiday && (
+                          <div className="text-[0.6rem] text-green-800 font-bold leading-tight break-words text-center w-full overflow-hidden">
+                            {holiday}
+                          </div>
+                        )}
+                        {workHoliday && (
+                          <div className="text-[0.6rem] text-red-800 font-bold leading-tight break-words text-center w-full overflow-hidden">
+                            {workHoliday}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  )}
-                  {workHoliday && (
-                    <div className="text-[0.6rem] text-red-800 font-bold leading-tight break-words text-center w-full overflow-hidden">
-                      {workHoliday}
-                    </div>
-                  )}
-                </div>
+                  )
+                })}
               </div>
             )
           })}

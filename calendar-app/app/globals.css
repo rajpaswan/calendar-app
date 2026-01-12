@@ -20,6 +20,18 @@
     border-color: #0ea5e9;
   }
 
+  .border-red-500 {
+    border-color: #ef4444;
+  }
+
+  .border-dashed {
+    border-style: dashed;
+  }
+
+  .border-solid {
+    border-style: solid;
+  }
+
   .text-green-800 {
     color: #166534;
   }
