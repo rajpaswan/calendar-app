@@ -115,7 +115,7 @@ export default function Home() {
                         : isToday
                         ? 'bg-sky-200 text-gray-800 border-2 border-sky-200'
                         : holiday
-                        ? 'bg-red-100 text-gray-800 border-2 border-red-400'
+                        ? 'bg-green-100 text-gray-800 border-2 border-green-500'
                         : 'bg-gray-100 text-gray-800 hover:bg-gray-200 border border-gray-300'
                     }
                     transition cursor-pointer
@@ -125,7 +125,7 @@ export default function Home() {
                   {day}
                 </div>
                 {holiday && (
-                  <div className="text-xs text-red-600 font-semibold mt-0.5 text-center truncate">
+                  <div className="text-xs text-green-600 font-semibold mt-0.5 text-center truncate">
                     {holiday}
                   </div>
                 )}

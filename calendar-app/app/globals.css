@@ -25,6 +25,10 @@ body {
   background-color: #bae6fd;
 }
 
+.bg-green-100 {
+  background-color: #dcfce7;
+}
+
 .border-sky-400 {
   border-color: #0ea5e9;
 }
