@@ -108,7 +108,7 @@ export default function Home() {
               <div key={index} className="relative">
                 <div
                   className={`
-                    aspect-square flex items-center justify-center rounded text-xs font-semibold
+                    aspect-square flex flex-col items-center justify-center rounded text-xs font-semibold overflow-hidden
                     ${
                       day === null
                         ? 'bg-gray-50 border border-gray-300'
@@ -118,17 +118,17 @@ export default function Home() {
                         ? 'bg-green-100 text-gray-800 border-2 border-green-500'
                         : 'bg-gray-100 text-gray-800 hover:bg-gray-200 border border-gray-300'
                     }
-                    transition cursor-pointer
+                    transition cursor-pointer p-1
                   `}
                   title={holiday || ''}
                 >
-                  {day}
+                  <div>{day}</div>
+                  {holiday && (
+                    <div className="text-[0.6rem] text-green-600 font-semibold leading-tight break-words text-center w-full overflow-hidden">
+                      {holiday}
+                    </div>
+                  )}
                 </div>
-                {holiday && (
-                  <div className="text-xs text-green-600 font-semibold mt-0.5 text-center truncate">
-                    {holiday}
-                  </div>
-                )}
               </div>
             )
           })}
